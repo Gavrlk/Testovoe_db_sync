@@ -1,0 +1,22 @@
+services:
+  source_db:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: test_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5433:5432"
+    volumes:
+      - ./init/source.sql:/docker-entrypoint-initdb.d/init.sql
+
+  target_db:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: prod_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5434:5432"
+    volumes:
+      - ./init/target.sql:/docker-entrypoint-initdb.d/init.sql
