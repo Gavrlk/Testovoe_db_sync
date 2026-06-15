@@ -3,21 +3,23 @@
 CREATE TABLE users (
     id SERIAL PRIMARY KEY,
     username VARCHAR(100) NOT NULL,
-    email VARCHAR(200) NOT NULL,
+    email VARCHAR(200) NOT NULL UNIQUE,
     age INTEGER
 );
 
 CREATE TABLE posts (
     id SERIAL PRIMARY KEY,
-    user_id INTEGER,
+    user_id INTEGER REFERENCES users(id),
     title VARCHAR(255) NOT NULL,
     body TEXT
 );
 
+CREATE INDEX idx_posts_user_id ON posts (user_id);
+
 -- Новая таблица, которой нет в боевой БД
 CREATE TABLE categories (
     id SERIAL PRIMARY KEY,
-    name VARCHAR(100) NOT NULL
+    name VARCHAR(100) NOT NULL UNIQUE
 );
 
 INSERT INTO users (username, email, age) VALUES
